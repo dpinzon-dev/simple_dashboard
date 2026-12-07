@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_product_form_dashboard_coverage" model="ir.ui.view">
+        <field name="name">product.product.form.dashboard.coverage</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view" />
+        <field name="active" eval="False" />
+        <field name="arch" type="xml">
+            <data />
+        </field>
+    </record>
+    <record id="view_product_template_form_dashboard_coverage" model="ir.ui.view">
+        <field name="name">product.template.form.dashboard.coverage</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page name="dashboard_prediction" string="Predicción de productos" invisible="type != 'consu'" groups="stock.group_stock_user">
+                    <group>
+                        <group string="Cobertura de inventario">
+                            <field name="dashboard_days_of_stock" readonly="1" />
+                            <field name="dashboard_avg_daily_sales" readonly="1" />
+                            <field name="dashboard_seasonal_daily_sales" readonly="1" />
+                            <field name="dashboard_suggested_order" readonly="1" />
+                            <field name="dashboard_suggested_order_seasonal" readonly="1" />
+                        </group>
+                        <group string="Planificación de compra">
+                            <div colspan="2" class="text-muted">Los parámetros se comparten entre las variantes. Los resultados se calculan por variante.</div>
+                            <field name="dashboard_purchase_qty" readonly="1" />
+                            <field name="dashboard_review_days" />
+                            <field name="dashboard_lead_days" />
+                            <field name="dashboard_service_level" />
+                            <field name="dashboard_safety_min" />
+                            <field name="dashboard_purchase_min" />
+                            <field name="dashboard_purchase_multiple" />
+                            <field name="dashboard_shelf_life_days" />
+                            <field name="dashboard_demand_factor" />
+                        </group>
+                    </group>
+                    <group string="Operaciones excepcionales">
+                        <field name="dashboard_excluded_pos_ids" widget="many2many_tags" groups="point_of_sale.group_pos_user" options="{'no_create': True}" />
+                        <field name="dashboard_excluded_sale_ids" widget="many2many_tags" groups="sales_team.group_sale_salesman" options="{'no_create': True}" />
+                    </group>
+                    <field name="dashboard_plan_html" readonly="1" nolabel="1" />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

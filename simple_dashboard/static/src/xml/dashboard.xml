@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="simple_dashboard.KpiCard">
+        <div class="card o_sd_card o_sd_kpi h-100" t-att-class="props.variant ? 'o_sd_kpi_' + props.variant : ''">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                    <div class="o_sd_kpi_title"><t t-out="props.title"/></div>
+                    <div t-if="props.icon" class="o_sd_kpi_icon"><i class="fa fa-fw" t-att-class="props.icon"/></div>
+                </div>
+                <div class="o_sd_kpi_value"><t t-out="props.value"/></div>
+                <div class="o_sd_kpi_footer">
+                    <span t-if="hasDelta" class="o_sd_delta" t-att-class="deltaClass">
+                        <i class="fa" t-att-class="deltaIcon"/> <t t-out="deltaText"/>
+                    </span>
+                    <span t-if="hasDelta and props.deltaLabel" class="o_sd_kpi_note"><t t-out="props.deltaLabel"/></span>
+                    <span t-if="props.subtitle" class="o_sd_kpi_note"><t t-out="props.subtitle"/></span>
+                </div>
+                <div t-if="props.warning" class="o_sd_kpi_warning"><i class="fa fa-exclamation-triangle"/> <t t-out="props.warning"/></div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="simple_dashboard.Dashboard">
+        <div class="o_simple_dashboard h-100 overflow-auto bg-view">
+            <div class="o_sd_container">
+
+                <!-- Filtros globales -->
+                <div class="o_sd_filters">
+                    <div class="o_sd_quick_filters btn-group" role="group">
+                        <t t-foreach="filters" t-as="item" t-key="item.key">
+                            <button type="button" class="btn" t-att-class="state.dateFilter === item.key ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.onFilterClick(item.key)">
+                                <t t-out="item.label"/>
+                            </button>
+                        </t>
+                    </div>
+                    <div class="o_sd_range">
+                        <div class="btn-group o_sd_range_nav" role="group">
+                            <button type="button" class="btn btn-light" t-att-title="labels.previousPeriod" t-att-aria-label="labels.previousPeriod" t-att-disabled="state.loading" t-on-click="() => this.navigatePeriod(-1)">
+                                <i class="fa fa-chevron-left"/>
+                            </button>
+                            <button type="button" class="btn btn-light" t-att-title="labels.nextPeriod" t-att-aria-label="labels.nextPeriod" t-att-disabled="state.loading" t-on-click="() => this.navigatePeriod(1)">
+                                <i class="fa fa-chevron-right"/>
+                            </button>
+                        </div>
+                        <DateTimeInput type="'date'" value="dateFromValue" onChange.bind="onDateFromChange"/>
+                        <i class="fa fa-long-arrow-right text-muted"/>
+                        <DateTimeInput type="'date'" value="dateToValue" onChange.bind="onDateToChange"/>
+                        <button t-if="state.dateFilter === 'custom'" type="button" class="btn btn-primary" t-att-disabled="!state.dirty or state.loading" t-on-click="onApplyFilter">
+                            <t t-out="labels.apply"/>
+                        </button>
+                    </div>
+                    <div t-if="state.data" class="d-flex align-items-center gap-2">
+                        <label for="sd_currency"><t t-out="labels.currency"/></label>
+                        <select id="sd_currency" class="form-select w-auto" t-att-disabled="state.loading" t-on-change="onCurrencyChange">
+                            <option t-foreach="state.data.currencies" t-as="currency" t-key="currency.id"
+                                    t-att-value="currency.id" t-att-selected="currency.id === state.currencyId">
+                                <t t-out="currency.name"/> (<t t-out="currency.symbol"/>)
+                            </option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-light o_sd_refresh ms-auto" t-att-title="labels.refresh" t-att-disabled="state.loading" t-on-click="onRefresh">
+                        <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/>
+                    </button>
+                </div>
+
+                <p t-if="state.data" class="small text-muted mb-3"><t t-out="labels.currencyScope"/></p>
+
+                <!-- Navegación de Pestañas -->
+                <ul class="nav nav-tabs o_sd_tabs mb-3" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link" t-att-class="{'active': state.activeTab === 'summary'}" t-on-click="() => this.setTab('summary')">
+                            <i class="fa fa-dashboard me-1"/> <t t-out="labels.tabSummary"/>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" t-att-class="{'active': state.activeTab === 'sales'}" t-on-click="() => this.setTab('sales')">
+                            <i class="fa fa-line-chart me-1"/> <t t-out="labels.tabSales"/>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" t-att-class="{'active': state.activeTab === 'products'}" t-on-click="() => this.setTab('products')">
+                            <i class="fa fa-tags me-1"/> <t t-out="labels.tabProducts"/>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" t-att-class="{'active': state.activeTab === 'inventory'}" t-on-click="() => this.setTab('inventory')">
+                            <i class="fa fa-cubes me-1"/> <t t-out="labels.tabInventory"/>
+                        </a>
+                    </li>
+                </ul>
+
+                <div t-if="state.error" class="alert alert-danger" role="alert"><t t-out="state.error"/></div>
+                <div t-elif="!state.data" class="d-flex justify-content-center py-5"><div class="spinner-border text-primary"/></div>
+                <div t-else="" t-att-class="{'o_sd_loading': state.loading}">
+
+                    <!-- ================= PESTAÑA: RESUMEN ================= -->
+                    <div t-if="state.activeTab === 'summary'" class="o_sd_tab_content">
+                        <div t-if="state.data.summary_data.is_empty" class="alert alert-info"><t t-out="labels.noSalesPeriod"/></div>
+                        
+                        <div class="o_sd_grid o_sd_grid_kpi">
+                            <KpiCard variant="'hero'" icon="'fa-line-chart'" title="labels.netSales" value="formatMoney(state.data.summary_data.kpis.sales.value)" delta="state.data.summary_data.kpis.sales.delta" deltaLabel="labels.vsPrevious" subtitle="salesSubtitle(state.data.summary_data.kpis.sales)"/>
+                            <KpiCard variant="'info'" icon="'fa-shopping-cart'" title="labels.transactions" value="state.data.summary_data.kpis.transactions.value" delta="state.data.summary_data.kpis.transactions.delta" deltaLabel="labels.vsPrevious"/>
+                            <KpiCard variant="'success'" icon="'fa-ticket'" title="labels.averageTicket" value="formatMoney(state.data.summary_data.kpis.avg_ticket.value)" delta="state.data.summary_data.kpis.avg_ticket.delta" deltaLabel="labels.vsPrevious"/>
+                            <KpiCard variant="'warning'" icon="'fa-percent'" title="labels.grossMargin" value="formatMoney(state.data.summary_data.kpis.gross_margin.value)" delta="state.data.summary_data.kpis.gross_margin.delta" deltaLabel="labels.vsPrevious" subtitle="marginSubtitle(state.data.summary_data.kpis.gross_margin)" warning="marginWarning(state.data.summary_data.kpis.gross_margin)"/>
+                        </div>
+
+                        <div class="card o_sd_card mb-3 mt-3">
+                            <div class="card-header o_sd_card_header"><t t-out="salesEvolutionTitle(state.data.summary_data)"/></div>
+                            <div class="card-body">
+                                <div class="o_sd_chart" style="height: 200px;"><canvas t-ref="dailySalesChart"/></div>
+                            </div>
+                        </div>
+
+                        <div class="o_sd_grid o_sd_grid_charts">
+                            <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header d-flex justify-content-between align-items-center gap-2">
+                                    <span><t t-out="labels.topProducts"/></span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button type="button" class="btn" t-att-class="state.topProductMetric === 'amount' ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.setTopProductMetric('amount')">
+                                            <t t-out="labels.viewMoney"/>
+                                        </button>
+                                        <button type="button" class="btn" t-att-class="state.topProductMetric === 'qty' ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.setTopProductMetric('qty')">
+                                            <t t-out="labels.viewQty"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div t-if="state.data.summary_data.top_products.length" class="o_sd_chart"><canvas t-ref="topProductsChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><i class="fa fa-bar-chart fa-2x"/><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                            <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header"><t t-out="labels.salesByCategory"/></div>
+                                <div class="card-body">
+                                    <div t-if="state.data.summary_data.categories.length" class="o_sd_chart"><canvas t-ref="categoriesChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><i class="fa fa-pie-chart fa-2x"/><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_sd_grid o_sd_grid_ops mt-3">
+                             <div t-if="state.data.summary_data.access.reorder" class="card o_sd_card o_sd_alerts">
+                                <div class="card-header o_sd_card_header"><i class="fa fa-bell-o me-1"/> <t t-out="labels.replenishmentAlerts"/></div>
+                                <ul class="list-group list-group-flush">
+                                    <li t-foreach="state.data.summary_data.reorder_alerts" t-as="rule" t-key="rule.orderpoint_id" class="list-group-item d-flex align-items-center gap-2">
+                                        <div class="flex-grow-1 o_sd_truncate"><div class="fw-semibold text-truncate"><t t-out="rule.name"/></div><div class="small text-muted"><t t-out="alertSummary(rule)"/></div></div>
+                                        <button t-if="state.data.summary_data.access.create_po" type="button" class="btn btn-sm btn-outline-primary text-nowrap" t-on-click="() => this.onCreatePurchaseOrder(rule)"><t t-out="labels.createPo"/></button>
+                                    </li>
+                                    <li t-if="!state.data.summary_data.reorder_alerts.length" class="list-group-item text-muted"><t t-out="labels.noAlerts"/></li>
+                                </ul>
+                            </div>
+                             <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header"><t t-out="labels.latestSales"/></div>
+                                <div class="list-group list-group-flush">
+                                    <button t-foreach="state.data.summary_data.latest_sales" t-as="sale" t-key="sale.kind + '_' + sale.id" type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2" t-on-click="() => this.openSale(sale)">
+                                        <span t-if="sale.kind === 'pos'" class="badge text-bg-info"><t t-out="labels.pos"/></span>
+                                        <span t-else="" class="badge text-bg-primary"><t t-out="labels.sale"/></span>
+                                        <span class="flex-grow-1 text-start o_sd_truncate">
+                                            <span class="fw-semibold d-block text-truncate"><t t-out="sale.name"/></span>
+                                            <span class="small text-muted d-block text-truncate"><t t-out="formatSaleDate(sale.date)"/> <t t-if="sale.partner"> · <t t-out="sale.partner"/></t></span>
+                                        </span>
+                                        <span class="fw-semibold text-nowrap"><t t-out="formatMoney(sale.amount)"/></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PESTAÑA: VENTAS Y OPERACIÓN ================= -->
+                    <div t-if="state.activeTab === 'sales'" class="o_sd_tab_content">
+                        <div class="o_sd_grid o_sd_grid_charts">
+                            <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header"><t t-out="labels.paymentMethods"/></div>
+                                <div class="card-body">
+                                    <div t-if="state.data.sales_data.payments.length" class="o_sd_chart"><canvas t-ref="paymentChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                            <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header"><t t-out="labels.salesByCashier"/></div>
+                                <div class="card-body">
+                                    <div t-if="state.data.sales_data.cashiers.length" class="o_sd_chart"><canvas t-ref="cashierChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div t-if="showWeekdaySales" class="o_sd_grid o_sd_grid_charts mt-3">
+                            <div class="card o_sd_card" style="grid-column: span 2;">
+                                <div class="card-header o_sd_card_header">
+                                    <span>
+                                        <t t-out="labels.salesByWeekday"/>
+                                        <small t-if="state.data.sales_data.weekday_sales &amp;&amp; state.data.sales_data.weekday_sales.length &amp;&amp; state.data.sales_data.weekday_sales[0].average_amount !== undefined" class="d-block text-muted fw-normal">
+                                            <t t-out="labels.expectedReferenceDescription"/>
+                                        </small>
+                                    </span>
+                                </div>
+                                <div class="card-body">
+                                    <div t-if="state.data.sales_data.weekday_sales &amp;&amp; state.data.sales_data.weekday_sales.length" class="o_sd_chart" style="height: 240px;">
+                                        <canvas t-ref="weekdaySalesChart"/>
+                                    </div>
+                                    <div t-else="" class="alert alert-warning mb-0" role="alert">
+                                        <t t-out="labels.weekdaySalesUpdateRequired"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_sd_grid o_sd_grid_charts mt-3">
+                             <div class="card o_sd_card" style="grid-column: span 2;">
+                                <div class="card-header o_sd_card_header d-flex justify-content-between align-items-center">
+                                    <span>
+                                        <t t-out="labels.salesByHour"/>
+                                        <small t-if="state.data.sales_data.hours.length &amp;&amp; state.data.sales_data.hours[0].average_amount !== undefined" class="d-block text-muted fw-normal">
+                                            <t t-out="labels.expectedReferenceDescription"/>
+                                        </small>
+                                    </span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button type="button" class="btn" t-att-class="state.hourMetric === 'amount' ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.setHourMetric('amount')">
+                                            <t t-out="labels.viewMoney"/>
+                                        </button>
+                                        <button type="button" class="btn" t-att-class="state.hourMetric === 'qty' ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.setHourMetric('qty')">
+                                            <t t-out="labels.viewQty"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div t-if="state.data.sales_data.hours.length" class="o_sd_chart" style="height: 200px;"><canvas t-ref="hourChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty" style="height: 200px;"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_sd_grid o_sd_grid_charts mt-3">
+                             <div class="card o_sd_card" style="grid-column: span 2;">
+                                <div class="card-header o_sd_card_header">
+                                    <span>
+                                        <t t-out="labels.customerTraffic"/>
+                                        <small t-if="state.data.sales_data.traffic.length &amp;&amp; state.data.sales_data.traffic[0].average_count !== undefined" class="d-block text-muted fw-normal">
+                                            <t t-out="labels.expectedReferenceDescription"/>
+                                        </small>
+                                    </span>
+                                </div>
+                                <div class="card-body">
+                                    <div t-if="state.data.sales_data.traffic.length" class="o_sd_chart" style="height: 200px;"><canvas t-ref="trafficChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty" style="height: 200px;"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_sd_grid o_sd_grid_kpi mt-3">
+                            <KpiCard variant="'info'" icon="'fa-balance-scale'" title="labels.kilos" value="formatQty(state.data.sales_data.uom_sales.kilos)"/>
+                            <KpiCard variant="'success'" icon="'fa-cube'" title="labels.units" value="formatQty(state.data.sales_data.uom_sales.units)"/>
+                        </div>
+
+                        <div class="card o_sd_card mt-3">
+                            <div class="card-header o_sd_card_header"><t t-out="labels.topCustomers"/></div>
+                            <div class="list-group list-group-flush">
+                                <div t-foreach="state.data.sales_data.top_customers" t-as="customer" t-key="customer.name" class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span class="fw-semibold"><t t-out="customer.name"/></span>
+                                    <span class="badge text-bg-primary rounded-pill"><t t-out="formatMoney(customer.amount)"/></span>
+                                </div>
+                                <div t-if="!state.data.sales_data.top_customers.length" class="list-group-item text-muted">No hay datos de clientes B2B.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PESTAÑA: PRODUCTOS Y MÁRGENES ================= -->
+                    <div t-if="state.activeTab === 'products'" class="o_sd_tab_content">
+                        <div class="o_sd_grid o_sd_grid_charts">
+                             <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header d-flex justify-content-between align-items-center gap-2">
+                                    <span><t t-out="labels.bottomProducts"/></span>
+                                    <div class="btn-group btn-group-sm">
+                                        <button type="button" class="btn" t-att-class="state.bottomProductMetric === 'amount' ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.setBottomProductMetric('amount')">
+                                            <t t-out="labels.viewMoney"/>
+                                        </button>
+                                        <button type="button" class="btn" t-att-class="state.bottomProductMetric === 'qty' ? 'btn-primary' : 'btn-outline-primary'" t-on-click="() => this.setBottomProductMetric('qty')">
+                                            <t t-out="labels.viewQty"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div t-if="state.bottomProductMetric === 'amount' ? state.data.products_data.bottom_products.length : state.data.products_data.bottom_products_by_qty.length" class="o_sd_chart"><canvas t-ref="bottomProductsChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                            <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header"><t t-out="labels.marginByCategory"/></div>
+                                <div class="card-body">
+                                    <div t-if="state.data.products_data.category_margins.length" class="o_sd_chart"><canvas t-ref="categoryMarginChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card o_sd_card mt-3 border-warning">
+                            <div class="card-header o_sd_card_header text-warning"><i class="fa fa-exclamation-circle me-1"/> <t t-out="labels.deadStock"/></div>
+                            <div class="list-group list-group-flush">
+                                <div t-foreach="state.data.products_data.dead_stock" t-as="prod" t-key="prod.name" class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span><t t-out="prod.name"/></span>
+                                    <span class="badge text-bg-warning rounded-pill"><t t-out="formatQty(prod.qty_available)"/> <t t-out="prod.uom"/></span>
+                                </div>
+                                <div t-if="!state.data.products_data.dead_stock.length" class="list-group-item text-success">
+                                    <i class="fa fa-check-circle me-1"/> <t t-out="labels.noDeadStock"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PESTAÑA: INVENTARIO Y COMPRAS ================= -->
+                    <div t-if="state.activeTab === 'inventory'" class="o_sd_tab_content">
+                        <div class="o_sd_grid o_sd_grid_kpi mb-3">
+                            <KpiCard variant="'info'" icon="'fa-cubes'" title="labels.inventoryValue" value="formatMoney(state.data.inventory_data.inventory_value)" subtitle="labels.atCost"/>
+                            <KpiCard variant="'warning'" icon="'fa-truck'" title="labels.purchasesInTransit" value="formatMoney(state.data.inventory_data.purchases_in_transit)" subtitle="labels.awaitingReceipt"/>
+                            <KpiCard variant="'danger'" icon="'fa-money'" title="labels.accountsReceivable" value="formatMoney(state.data.inventory_data.receivables)" subtitle="labels.pendingCollection"/>
+                        </div>
+
+                        <div class="card o_sd_card mb-3">
+                            <div class="card-header o_sd_card_header d-flex justify-content-between align-items-center">
+                                <span><t t-out="labels.coverageTitle"/></span>
+                                <span class="badge text-bg-info small"><t t-out="labels.coverageMethods"/></span>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3 o_field_widget o_field_many2one">
+                                    <AutoComplete 
+                                        t-key="state.coverageProductName"
+                                        sources="productSources" 
+                                        placeholder="labels.searchProduct" 
+                                        value="state.coverageProductName"
+                                    />
+                                </div>
+
+                                <div t-if="state.coverageLoading" class="text-center py-3"><div class="spinner-border text-primary"/></div>
+                                <div t-elif="state.coverageData" class="row text-center mt-4">
+                                    <div class="col-6 col-xl mb-3">
+                                        <div class="text-muted small"><t t-out="labels.available"/></div>
+                                        <div class="fs-4 fw-bold"><t t-out="state.coverageData.qty_available"/> <t t-out="state.coverageData.uom"/></div>
+                                    </div>
+                                    <div class="col-6 col-xl mb-3">
+                                        <div class="text-muted small"><t t-out="labels.dailySalesLabel"/></div>
+                                        <div class="fs-4 fw-bold"><t t-out="state.coverageData.avg_daily_sales"/> <t t-out="state.coverageData.uom"/></div>
+                                    </div>
+                                    <div class="col-6 col-xl mb-3">
+                                        <div class="text-muted small"><t t-out="labels.daysLeft"/></div>
+                                        <div class="fs-4 fw-bold text-primary"><t t-out="state.coverageData.days_left"/></div>
+                                    </div>
+                                    <div class="col-6 col-xl mb-3">
+                                        <div class="text-muted small"><t t-out="labels.suggestedOrder"/></div>
+                                        <div class="fs-4 fw-bold text-success"><t t-out="state.coverageData.suggested_order"/> <t t-out="state.coverageData.uom"/></div>
+                                    </div>
+                                    <div class="col-6 col-xl mb-3">
+                                        <div class="text-muted small"><t t-out="labels.seasonalSuggestedOrder"/></div>
+                                        <div class="fs-4 fw-bold text-success"><t t-out="state.coverageData.suggested_order_seasonal"/> <t t-out="state.coverageData.uom"/></div>
+                                        <div class="small text-muted"><t t-out="labels.seasonalSuggestionBasis"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="o_sd_grid o_sd_grid_charts">
+                             <div class="card o_sd_card">
+                                <div class="card-header o_sd_card_header"><t t-out="labels.purchasesByVendor"/></div>
+                                <div class="card-body">
+                                    <div t-if="state.data.inventory_data.vendor_purchases.length" class="o_sd_chart"><canvas t-ref="vendorPurchasesChart"/></div>
+                                    <div t-else="" class="o_sd_chart o_sd_chart_empty"><span><t t-out="labels.noData"/></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

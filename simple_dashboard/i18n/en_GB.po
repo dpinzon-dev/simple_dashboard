@@ -1,0 +1,956 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* simple_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260825\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 17:31+0000\n"
+"PO-Revision-Date: 2026-12-07 17:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: en_GB\n"
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "% Margin"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "%s of sales have no cost and are excluded"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,help:simple_dashboard.field_product_product__dashboard_demand_factor
+#: model:ir.model.fields,help:simple_dashboard.field_product_template__dashboard_demand_factor
+msgid "1 conserva la demanda y 1,5 estima un aumento del 50%."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "30-day coverage and purchase planning"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Accounts receivable"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "All stock has moved recently."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Apply"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Available"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Average ticket"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Avg Daily Sales"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Bottom 5 Products (Slow Movers)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Cashier"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,help:simple_dashboard.field_product_product__dashboard_shelf_life_days
+#: model:ir.model.fields,help:simple_dashboard.field_product_template__dashboard_shelf_life_days
+msgid "Cero no limita la cobertura por caducidad."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,help:simple_dashboard.field_product_product__dashboard_purchase_multiple
+#: model:ir.model.fields,help:simple_dashboard.field_product_template__dashboard_purchase_multiple
+msgid "Cero utiliza el redondeo de la unidad de inventario."
+msgstr ""
+
+#. module: simple_dashboard
+#: model_terms:ir.ui.view,arch_db:simple_dashboard.view_product_template_form_dashboard_coverage
+msgid "Cobertura de inventario"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_purchase_min
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_purchase_min
+msgid "Compra mínima (unidades)"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_purchase_qty
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_purchase_qty
+msgid "Compra recomendada"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Confirmed, not yet received"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Could not calculate coverage: %s"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Could not load product coverage."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Could not search products."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Create PO"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_simple_dashboard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_simple_dashboard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Customer Traffic (15 min)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Daily Sales Evolution"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Days of Stock"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Dead Stock (No sales in 30 days)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Demanda"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid ""
+"Demanda diaria: %(rate)s. Reserva: %(safety)s. Entrega: %(lead)s días. Días "
+"sin stock estimados (30d): %(empty)s."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_plan_html
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_plan_html
+msgid "Detalle de predicción"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__display_name
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__display_name
+#: model:ir.model.fields,field_description:simple_dashboard.field_simple_dashboard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_days_of_stock
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_days_of_stock
+msgid "Días de Stock"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_review_days
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_review_days
+msgid "Días entre compras"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "El intervalo entre compras debe ser de 1 a 180 días."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "El plazo alternativo debe estar entre 0 y 180 días."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Entradas"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid ""
+"Error diario medio de referencia (últimos 7 días): %(error)s. Referencia "
+"calculada con los 23 días anteriores. no mide el error del ajuste "
+"estacional."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Error searching product."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,help:simple_dashboard.field_product_product__dashboard_excluded_pos_ids
+#: model:ir.model.fields,help:simple_dashboard.field_product_template__dashboard_excluded_pos_ids
+msgid "Excluir del pronóstico junto con sus devoluciones vinculadas."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Expected reference"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Expected total (comparable weekdays, 12 weeks)"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_demand_factor
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_demand_factor
+msgid "Factor de demanda futura"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Fecha"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Gross margin"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__id
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__id
+#: model:ir.model.fields,field_description:simple_dashboard.field_simple_dashboard__id
+msgid "ID"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Invalid date format. Use YYYY-MM-DD."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Invalid date range."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Inventory & Purchases"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Inventory and purchasing"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Inventory value"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Kilos"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Kilos vs Units Sold"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "La compra recomendada supera la demanda durante la vida útil."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "La proyección limita el plazo de entrega a 180 días."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_simple_dashboard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_simple_dashboard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Latest sales"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Loading"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Los parámetros deben ser finitos y no negativos."
+msgstr ""
+
+#. module: simple_dashboard
+#: model_terms:ir.ui.view,arch_db:simple_dashboard.view_product_template_form_dashboard_coverage
+msgid ""
+"Los parámetros se comparten entre las variantes. Los resultados se calculan "
+"por variante."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Margin by Category"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Margin: %s"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.actions.client,name:simple_dashboard.action_simple_dashboard
+#: model:ir.ui.menu,name:simple_dashboard.menu_simple_dashboard_root
+msgid "Mi Negocio"
+msgstr "My Business"
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Money"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Monthly Sales Evolution"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_purchase_multiple
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_purchase_multiple
+msgid "Múltiplo de compra (unidades)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "N/A"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Net sales"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Next period"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_service_level
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_service_level
+msgid "Nivel de servicio"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "No data for this period"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/xml/dashboard.xml:0
+msgid "No hay datos de clientes B2B."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "No products below reorder point."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "No sales data for this period."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "No sales in previous period"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "No sales yet."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "On hand: %(h)s · Forecast: %(f)s · Min: %(m)s"
+msgstr ""
+
+#. module: simple_dashboard
+#: model_terms:ir.ui.view,arch_db:simple_dashboard.view_product_template_form_dashboard_coverage
+msgid "Operaciones excepcionales"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Orders"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Others"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "POS"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Payment Methods"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Pending collection"
+msgstr ""
+
+#. module: simple_dashboard
+#: model_terms:ir.ui.view,arch_db:simple_dashboard.view_product_template_form_dashboard_coverage
+msgid "Planificación de compra"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_lead_days
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_lead_days
+msgid "Plazo de entrega alternativo (días)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Plazo observado en recepciones completas: %(days)s días."
+msgstr ""
+
+#. module: simple_dashboard
+#: model_terms:ir.ui.view,arch_db:simple_dashboard.view_product_template_form_dashboard_coverage
+msgid "Predicción de productos"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Predicción parcial: faltan permisos para consultar todas las fuentes."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Previous period"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Previous: %s"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+#: model:ir.model,name:simple_dashboard.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Product Stock Coverage"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model,name:simple_dashboard.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Product not found"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid ""
+"Producto nuevo: el historial y el error de referencia todavía cubren menos "
+"de 30 días."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Products & Margins"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_seasonal_daily_sales
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_seasonal_daily_sales
+msgid "Promedio Diario Estacional"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Purchase recommendation"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Purchases by Vendor"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Purchases in transit"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Quantity"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Quick search: %s"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Refresh"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Replenishment alerts"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Request for Quotation"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,help:simple_dashboard.field_product_product__dashboard_service_level
+#: model:ir.model.fields,help:simple_dashboard.field_product_template__dashboard_service_level
+msgid ""
+"Reserva estadística aproximada basada en variación diaria. No garantiza "
+"ausencia de faltantes."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_safety_min
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_safety_min
+msgid "Reserva mínima (unidades)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid ""
+"Restart the Odoo service and upgrade Simple Dashboard to load weekday sales."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Saldo"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid ""
+"Saldos sin la nueva compra. Los días agotados se estiman con movimientos "
+"diarios; las salidas confirmadas sustituyen la demanda estimada hasta su "
+"cantidad. El plazo proviene de la ficha del proveedor. Cantidades en unidad "
+"de inventario."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sale"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sales"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sales & Operation"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sales by Cashier"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sales by Day of the Week"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sales by Hour"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Sales by category"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Se prevé un faltante antes de la llegada de una nueva compra."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,help:simple_dashboard.field_product_product__dashboard_lead_days
+#: model:ir.model.fields,help:simple_dashboard.field_product_template__dashboard_lead_days
+msgid "Se usa cuando el producto no tiene un proveedor vigente."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Search a product..."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Search more..."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Search products"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model,name:simple_dashboard.model_simple_dashboard
+msgid "Simple Dashboard"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Sin días disponibles para estimar demanda."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/forecast.py:0
+msgid "Sin proveedor vigente; se usa el plazo alternativo."
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields.selection,name:simple_dashboard.selection__product_template__dashboard_service_level__0
+msgid "Sin reserva estadística"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_suggested_order_seasonal
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_suggested_order_seasonal
+msgid "Sugerencia Estacional (30d)"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_suggested_order
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_suggested_order
+msgid "Sugerencia de Pedido (30d)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Suggested Order (30 days)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Summary"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Supplier lead time, safety stock, scheduled movements and demand"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "The dashboard could not be loaded."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "The dashboard could not be loaded. Error: %s"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "The date range cannot exceed one year."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "The purchase order could not be prepared."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "The replenishment rule no longer exists."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "This month"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "This week"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "This year"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Today"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Top 5 Customers"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Top 5 products"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Transactions"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Uncategorized"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Units"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Valued at cost"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "Vendor"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_avg_daily_sales
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_avg_daily_sales
+msgid "Ventas Diarias Promedio (30d)"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_excluded_sale_ids
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_excluded_sale_ids
+msgid "Ventas excepcionales"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_shelf_life_days
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_shelf_life_days
+msgid "Vida útil desde recepción (días)"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "Yesterday"
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-python
+#: code:addons/simple_dashboard/models/dashboard.py:0
+msgid "You are not allowed to access this dashboard."
+msgstr ""
+
+#. module: simple_dashboard
+#. odoo-javascript
+#: code:addons/simple_dashboard/static/src/js/dashboard.js:0
+msgid "vs previous"
+msgstr ""
+
+#. module: simple_dashboard
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_product__dashboard_excluded_pos_ids
+#: model:ir.model.fields,field_description:simple_dashboard.field_product_template__dashboard_excluded_pos_ids
+msgid "Órdenes POS excepcionales"
+msgstr ""

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_simple_dashboard" model="ir.actions.client">
+        <field name="name">Mi Negocio</field>
+        <field name="tag">simple_dashboard.main</field>
+    </record>
+
+    <menuitem id="menu_simple_dashboard_root"
+              name="Mi Negocio"
+              action="action_simple_dashboard"
+              web_icon="simple_dashboard,static/description/icon.png"
+              groups="base.group_user"
+              sequence="5"/>
+</odoo>
