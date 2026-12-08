@@ -1,31 +1,184 @@
 <section class="container py-4">
+<div class="bg-light border rounded p-4 mb-4">
+    <p class="small font-weight-bold" style="color:#875a7b">ODOO 19 &nbsp; / &nbsp; FREE &amp; OPEN SOURCE &nbsp; / &nbsp; AGPL-3</p>
     <h1>Simple Dashboard</h1>
-    <p>Odoo 19 business indicators for Point of Sale, Sales and Inventory.</p>
-    <h2>Sales visibility</h2>
-    <ul>
-        <li>Sales, transaction count, average ticket and gross margin with previous-period comparisons.</li>
-        <li>Product and category rankings, customer and cashier breakdowns.</li>
-        <li>Sales activity by time of day and payment method.</li>
-        <li>Currency selector: separate charts and amounts in each document currency, without conversion.</li>
-    </ul>
-    <h2>Inventory and purchase planning</h2>
-    <ul>
-        <li>Stock coverage, slow-moving products and replenishment alerts.</li>
-        <li>Planning by lead time, review period, safety stock and order multiples.</li>
-        <li>Seasonal demand estimates and a request-for-quotation action for user review.</li>
-    </ul>
-    <h2>Requirements and setup</h2>
-    <p>Requires Odoo 19, Point of Sale, Sales Margin, Purchase Stock, Inventory and
-        Invoicing. Install the app and open the Mi Negocio menu. Data visibility
-        follows the user's permissions on the underlying models.</p>
-    <h2>Reporting limits</h2>
-    <p>Planning results are estimates and require review. Indicators are not an
-        accounting statement. Select a currency to filter monetary figures and sales
-        charts. Stock quantities remain independent of currency. Inventory value
-        includes only companies using the selected currency; unavailable native
-        costs are excluded from margin.</p>
-    <h2>License and credits</h2>
-    <p>GNU AGPL version 3. Complete source is included. See LICENSE and README.md.
-        Original author credit: Technova.</p>
-<p><a href="simple_dashboard_source.zip">Download corresponding source code (AGPL-3)</a></p>
+    <p class="lead">Basic charts for your business. Already organized for you.</p>
+    <p>A straightforward way to view sales, products and stock information in Odoo.
+       Open ready-made charts, choose a date range and currency, and review your
+       business data without designing charts or building a dashboard from scratch.</p>
+    <p>You do not need experience in chart design. The app provides a set of
+       predefined views for common questions about your business.</p>
+    <div class="row mt-3">
+        <div class="col-md-4 mb-2"><div class="border rounded bg-white p-3"><strong>Ready-made charts</strong><br/>Sales, products and business activity.</div></div>
+        <div class="col-md-4 mb-2"><div class="border rounded bg-white p-3"><strong>Simple filters</strong><br/>Choose a period and a currency.</div></div>
+        <div class="col-md-4 mb-2"><div class="border rounded bg-white p-3"><strong>One business overview</strong><br/>Four organized views to explore.</div></div>
+    </div>
+</div>
+<h2>Everyday questions, clear charts</h2>
+
+<div class="table-responsive mb-4"><table class="table table-bordered table-striped"><thead class="thead-light"><tr>
+<th scope="col">Your question</th>
+<th scope="col">What you can see</th>
+</tr></thead><tbody>
+<tr><th scope="row">How are sales going?</th>
+<td>Sales, transaction count, average ticket and gross margin, with changes against the previous period and a sales trend chart.</td>
+</tr>
+<tr><th scope="row">Which products sell most?</th>
+<td>Top-five product rankings by money or quantity, plus sales by product category.</td>
+</tr>
+<tr><th scope="row">When are we busiest?</th>
+<td>Sales by weekday and hour, and order counts in 15-minute intervals.</td>
+</tr>
+<tr><th scope="row">What is selling more slowly?</th>
+<td>Bottom-five product rankings, margins by category and stocked products with no sales in the last 30 days.</td>
+</tr>
+<tr><th scope="row">How is stock looking?</th>
+<td>Available quantities, recent daily sales, estimated days of stock and replenishment information.</td>
+</tr>
+</tbody></table></div>
+
+<h2>Start with the information you already have</h2>
+<ol>
+    <li>Install Simple Dashboard alongside the required Odoo apps.</li>
+    <li>Open <strong>My Business</strong> (<strong>Mi Negocio</strong> in Spanish).</li>
+    <li>Choose Today, Yesterday, This week, This month, This year or a custom date range.</li>
+    <li>Select a currency and explore Summary, Sales &amp; Operation, Products &amp; Margins or Inventory &amp; Purchases.</li>
+</ol>
+<p>Use the previous/next period controls to move through dates, or refresh to
+    load the latest data. The app reads the Odoo records your user can access.</p>
+<h2 class="mt-4">A look at the predefined views</h2>
+<p class="small text-muted">Screenshots show fictional demonstration data.
+    They illustrate the predefined charts; available results depend on your records and permissions.</p>
+
+<section class="my-4">
+    <h3>A simple overview of your business</h3><p>See sales, transactions, average ticket and gross margin together. Follow the sales trend, review top products and see how sales are distributed by category.</p>
+    <figure class="mb-0"><a href="08-month-summary-categories.jpg" target="_blank" rel="noopener noreferrer"><img src="08-month-summary-categories.jpg" class="img-fluid w-100 border rounded" width="1920" height="855" alt="Monthly business summary with sales indicators, a daily sales chart, top products and sales by category"/></a>
+    <figcaption class="small text-muted mt-2">Monthly business summary with sales indicators, a daily sales chart, top products and sales by category.</figcaption></figure>
+</section>
+
+<section class="my-4">
+    <h3>Understand day-to-day sales</h3><p>Review POS payment methods and sales by cashier, then compare activity across weekdays. The charts are already arranged for you.</p>
+    <figure class="mb-0"><a href="03-sales-operation.jpg" target="_blank" rel="noopener noreferrer"><img src="03-sales-operation.jpg" class="img-fluid w-100 border rounded" width="1920" height="911" alt="Sales and Operation view with payment methods, cashier sales and a weekday sales chart"/></a>
+    <figcaption class="small text-muted mt-2">Sales and Operation view with payment methods, cashier sales and a weekday sales chart.</figcaption></figure>
+</section>
+
+<section class="my-4">
+    <h3>Find your busiest times</h3><p>See sales by hour and order activity in 15-minute intervals. Switch supported charts between money and quantity, and review kilos, units and top customers.</p>
+    <figure class="mb-0"><a href="04-hourly-sales-and-traffic.jpg" target="_blank" rel="noopener noreferrer"><img src="04-hourly-sales-and-traffic.jpg" class="img-fluid w-100 border rounded" width="1920" height="911" alt="Hourly sales and 15-minute order activity charts, with kilos, units and a top-customer list"/></a>
+    <figcaption class="small text-muted mt-2">Hourly sales and 15-minute order activity charts, with kilos, units and a top-customer list.</figcaption></figure>
+</section>
+
+<section class="my-4">
+    <h3>Get to know your products</h3><p>Spot slower-selling products and compare gross margins by category. A separate list highlights stocked products with no sales in the last 30 days.</p>
+    <figure class="mb-0"><a href="09-products-category-margins.jpg" target="_blank" rel="noopener noreferrer"><img src="09-products-category-margins.jpg" class="img-fluid w-100 border rounded" width="1920" height="855" alt="Products and Margins view with a slow-moving product ranking, category margins and dead-stock information"/></a>
+    <figcaption class="small text-muted mt-2">Products and Margins view with a slow-moving product ranking, category margins and dead-stock information.</figcaption></figure>
+</section>
+
+<section class="my-4">
+    <h3>Keep an eye on stock</h3><p>Search for a product to review available stock, recent average daily sales and estimated days of coverage. Extra inventory and purchasing indicators are grouped in the same view.</p>
+    <figure class="mb-0"><a href="06-stock-coverage.jpg" target="_blank" rel="noopener noreferrer"><img src="06-stock-coverage.jpg" class="img-fluid w-100 border rounded" width="1920" height="911" alt="Inventory and Purchases view with inventory value, purchases in transit, receivables and product stock coverage"/></a>
+    <figcaption class="small text-muted mt-2">Inventory and Purchases view with inventory value, purchases in transit, receivables and product stock coverage.</figcaption></figure>
+</section>
+
+<h2>What is included?</h2>
+
+<div class="table-responsive mb-4"><table class="table table-bordered table-striped"><thead class="thead-light"><tr>
+<th scope="col">View</th>
+<th scope="col">Included information</th>
+</tr></thead><tbody>
+<tr><th scope="row">Summary</th>
+<td>Sales, transactions, average ticket, gross margin and margin percentage; previous-period comparisons; daily or monthly sales evolution; top-five products by amount or quantity; sales by category; current replenishment alerts and recent accessible sales that can be opened.</td>
+</tr>
+<tr><th scope="row">Sales &amp; Operation</th>
+<td>POS payment methods and cashier sales; weekday and hourly activity with a historical reference based on comparable weekdays over 12 weeks when history is available; hourly money/quantity toggle; 15-minute order activity; kilos and units sold; top-five customers.</td>
+</tr>
+<tr><th scope="row">Products &amp; Margins</th>
+<td>Bottom-five product rankings by amount or quantity; margins by category; stocked products with no sales in the last 30 days.</td>
+</tr>
+<tr><th scope="row">Inventory &amp; Purchases</th>
+<td>Current inventory value at cost; confirmed purchase orders pending or partially received; outstanding customer invoice balances net of credit notes; purchases by vendor; product search and stock coverage; recent daily sales and replenishment estimates.</td>
+</tr>
+</tbody></table></div>
+
+<h2>View each currency separately</h2>
+<p>Choose the currency you want to review. Monetary indicators and sales charts
+    use documents in that currency, with its symbol and precision. The app does
+    not convert currencies or add different currencies into a single total.</p>
+
+<div class="table-responsive mb-4"><table class="table table-bordered table-striped"><thead class="thead-light"><tr>
+<th scope="col">Information</th>
+<th scope="col">Currency behavior</th>
+</tr></thead><tbody>
+<tr><th scope="row">Sales and charts</th>
+<td>Sales, comparisons, customers, POS payments, product rankings, sales activity and purchases use documents in the selected currency and the companies selected in Odoo that your user can access.</td>
+</tr>
+<tr><th scope="row">Receivables</th>
+<td>Use the invoice remaining amount in its original currency, subtracting credit notes.</td>
+</tr>
+<tr><th scope="row">Inventory value</th>
+<td>Includes companies whose base currency matches the selected currency, using each company&#x27;s product cost.</td>
+</tr>
+<tr><th scope="row">Stock quantities and coverage</th>
+<td>Physical stock and replenishment quantities remain independent of document currency and follow the accessible company scope.</td>
+</tr>
+<tr><th scope="row">Margin costs</th>
+<td>POS lines without a comparable native cost in the selected currency are excluded from margin, with a warning. The dashboard does not convert company costs itself.</td>
+</tr>
+</tbody></table></div>
+
+<h2>Additional stock and purchase planning tools</h2>
+<p>For businesses that also need purchasing guidance, the app includes optional
+    product planning settings. You can use the basic charts without configuring
+    these additional settings.</p>
+
+<div class="table-responsive mb-4"><table class="table table-bordered table-striped"><thead class="thead-light"><tr>
+<th scope="col">Tool</th>
+<th scope="col">Available options</th>
+</tr></thead><tbody>
+<tr><th scope="row">Product coverage</th>
+<td>Recent 30-day average sales, estimated coverage, a 30-day order suggestion and a purchase recommendation. Seasonal estimates use available history.</td>
+</tr>
+<tr><th scope="row">Delivery and review periods</th>
+<td>Set the review period and a fallback lead time. Planning considers applicable supplier information, observed completed delivery times where available, and scheduled stock movements.</td>
+</tr>
+<tr><th scope="row">Safety stock and demand</th>
+<td>Choose a statistical service-level assumption, a minimum reserve and a future-demand factor. Planning can adjust for estimated stockout days and exclude exceptional POS/Sales orders and linked POS refunds.</td>
+</tr>
+<tr><th scope="row">Order quantities and shelf life</th>
+<td>Configure minimum purchase quantities, order multiples and a shelf-life limit on the review horizon. Warnings identify recommendations that exceed estimated demand during shelf life.</td>
+</tr>
+<tr><th scope="row">Planning details</th>
+<td>View a daily table of incoming quantities, demand and projected stock before the new purchase, plus supplier information, estimated stockout days, a simple historical reference-error measure and warnings for limited history, missing access or shortage risk.</td>
+</tr>
+<tr><th scope="row">Product variants</th>
+<td>Planning parameters are shared across a product template&#x27;s variants; results are calculated per variant. Open the Product prediction tab on a stockable product with Inventory permissions.</td>
+</tr>
+<tr><th scope="row">Replenishment action</th>
+<td>From an accessible replenishment alert, authorized users can open a prefilled request for quotation for review. It is not automatically confirmed.</td>
+</tr>
+</tbody></table></div>
+
+<section class="bg-light border rounded p-4 my-4">
+<h2>Requirements and access</h2>
+<p>Requires Odoo 19 with Point of Sale, Sales Margin, Purchase Stock, Inventory
+    and Accounting/Invoicing. Install the app and open My Business.</p>
+<p class="mb-0">Internal users can open the dashboard. Results and available actions
+    follow their permissions on the underlying POS, sales, purchase, stock and
+    accounting records. Installing this module does not grant those permissions.</p>
+</section>
+<h2>Understanding the figures</h2>
+<p>Sales indicators use confirmed Sales orders and paid, done or invoiced POS
+    orders under the module's calculation rules. The selected reporting period
+    is limited to one year. Current stock, open purchases, receivables and recent
+    stock coverage are operational views and do not all follow the selected sales period.</p>
+<p>The activity chart labelled Customer Traffic counts orders in 15-minute
+    intervals; it does not measure physical visitor footfall. Purchase and
+    seasonal suggestions depend on available history and permissions. They are
+    estimates to review, not a guarantee against shortages. Indicators are not
+    an accounting statement.</p>
+<h2>License and credits</h2>
+<p>Free and open source under GNU Affero General Public License version 3
+    (AGPL-3). Modification and redistribution are permitted under its terms.
+    The addon contains its source code. See LICENSE and README.md.</p>
+<p>Original author credit: <strong>Technova</strong>.</p>
 </section>

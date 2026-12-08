@@ -1,7 +1,13 @@
 # Simple Dashboard — Odoo 19
 
-Business dashboard combining Point of Sale and Sales with product, inventory
-and purchase planning indicators. The application menu is **Mi Negocio**.
+Ready-made basic charts for a business using Odoo 19. Review sales, products
+and stock in predefined views without designing charts or building a dashboard
+from scratch. Choose a date range and currency to explore the information
+your Odoo records already contain. The application menu is **My Business**
+(**Mi Negocio** in Spanish).
+
+Additional inventory and purchase planning tools are available when needed;
+you can use the basic charts without configuring those planning settings.
 
 ## Requirements and installation
 

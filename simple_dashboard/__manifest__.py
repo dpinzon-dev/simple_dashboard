@@ -1,14 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 {
     'name': 'Simple Dashboard',
-    'version': '19.0.1.8.0',
+    'version': '19.0.1.8.1',
     'category': 'Sales/Point of Sale',
-    'summary': 'POS and sales dashboard, stock coverage and replenishment planning',
+    'summary': 'Ready-made basic business charts for sales, products and stock',
     'description': """
-Business dashboard for Odoo 19 with POS and sales indicators, product rankings,
-inventory coverage, receivables and replenishment estimates. Data visibility
-follows the current user's access rights. Purchase suggestions are estimates
-and require review. See README.md for setup, calculation limits and AGPL terms.
+Ready-made basic business charts for Odoo 19. Review sales, products and stock
+in predefined views without designing charts or building a dashboard from
+scratch. Choose a period and currency to explore your business records.
+Additional stock coverage and purchase planning tools are available when needed.
+Data visibility follows the current user's access rights. Purchase suggestions
+are estimates for review. See README.md for setup, calculation limits and AGPL terms.
     """,
     'author': 'Technova',
     'website': 'https://github.com/dpinzon-dev/simple_dashboard/tree/19.0',
