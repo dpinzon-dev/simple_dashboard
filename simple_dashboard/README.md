@@ -64,6 +64,6 @@ See `LICENSE` and `LICENCIA.md`. Complete module source is supplied here.
 Modified versions offered over a network must provide corresponding source
 as required by section 13. Prior LGPL grants remain valid for prior releases.
 
-Existing author credit: **Technova**. Preserved from the original manifest.
+Author and maintainer: **Diego Alexander Pinzon Camargo**.
 
 Source repository (Odoo 19): [Simple Dashboard](https://github.com/dpinzon-dev/simple_dashboard/tree/19.0).
